@@ -86,7 +86,8 @@
         <span id="researchSyncStatus" class="text-xs text-slate-600" role="status"></span>
       </div>
       <div class="flex flex-col sm:flex-row gap-1.5">
-        <input id="webhookUrlInput" type="url" placeholder="วางลิงก์ https://script.google.com/macros/s/.../exec"
+        <!-- เว้น value ว่างบน GitHub Pages แล้วกรอก URL ส่วนตัวผ่านหน้าตั้งค่า -->
+        <input id="webhookUrlInput" type="url" value="" placeholder="วางลิงก์ https://script.google.com/macros/s/.../exec"
           class="flex-1 min-w-0 text-xs font-mono px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-slate-700 focus:border-kbs-500 focus:bg-white focus:outline-none" />
         <div class="flex gap-1.5 shrink-0">
           <button id="saveWebhookBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">บันทึกลิงก์</button>
@@ -730,7 +731,7 @@
       </div>
     </form>
   </dialog>
-  <script src="app.js?v=25"></script>
+  <script src="app.js?v=26"></script>
   <script src="research-timing.js?v=2"></script>
 </body>
 </html>

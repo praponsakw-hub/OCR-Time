@@ -174,21 +174,22 @@ function isWebhookUrl(value) {
   try {
     const url = new URL(value);
     return url.origin === 'https://script.google.com' &&
-      /^\/macros\/s\/[\w-]+\/exec$/.test(url.pathname) &&
+      /^\/(?:macros\/|a\/macros\/[^/]+\/)s\/[\w-]+\/exec$/.test(url.pathname) &&
       !url.username && !url.password && !url.hash;
   } catch (_) { return false; }
 }
 
+const configuredWebhookUrl = webhookUrlInput.defaultValue.trim();
+let sessionWebhookUrl = '';
+
 function getActiveWebhookUrl() {
+  if (sessionWebhookUrl) return sessionWebhookUrl;
   try {
     const saved = (localStorage.getItem(STORAGE_WEBHOOK) || '').trim();
-    if (isWebhookUrl(saved)) {
-      return saved;
-    }
+    if (isWebhookUrl(saved)) return saved;
   } catch (_) {}
-  return '';
+  return isWebhookUrl(configuredWebhookUrl) ? configuredWebhookUrl : '';
 }
-
 webhookUrlInput.value = getActiveWebhookUrl();
 
 let records = [];
@@ -291,7 +292,10 @@ saveWebhookBtn.addEventListener('click', async () => {
     showToast('ลิงก์ต้องขึ้นต้นด้วย https://script.google.com/macros/s/ และลงท้าย /exec', 'warning');
     return;
   }
-  localStorage.setItem(STORAGE_WEBHOOK, val);
+  sessionWebhookUrl = val;
+  try {
+    localStorage.setItem(STORAGE_WEBHOOK, val);
+  } catch (_) {}
   remoteRowsCache = null;
   if (!await checkWebhookHealth(false)) return;
   await retryUnsynced(false);
