@@ -24,12 +24,7 @@
       <button type="button" data-export class="py-1 text-sky-800 disabled:opacity-50">ส่งออก CSV การจับเวลา</button>
     </div>
     <p class="text-xs text-slate-600">ผลจับเวลาเก็บในเบราว์เซอร์เครื่องนี้ ส่งออก CSV เพื่อสำรองและใช้วิเคราะห์</p>`;
-  const timingDetails = document.createElement('details');
-  timingDetails.className = 'connection timing-controls';
-  const timingSummary = document.createElement('summary');
-  timingSummary.textContent = 'จับเวลาทดลองต่อจุด';
-  timingDetails.append(timingSummary, panel);
-  scanView.firstElementChild.after(timingDetails);
+  scanView.firstElementChild.after(panel);
 
   const manualButton = panel.querySelector('[data-manual]');
   const appButton = panel.querySelector('[data-app]');
