@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ระบบจัดเก็บข้อมูลมิเตอร์ OCR & วิเคราะห์คุณภาพเชิงสถิติ (SQC) และการประหยัดเวลา (Time Savings)</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บันทึกมิเตอร์ | KBS SUGAR</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -12,12 +12,12 @@
           colors: {
             kbs: {
               50: '#EBF8FD', 100: '#D2EFFA', 200: '#A6DFF5', 300: '#6FCBEE',
-              400: '#33B3E4', 500: '#0098DB', 600: '#0083BD', 700: '#006A99',
+              400: '#33B3E4', 500: '#00A9E0', 600: '#0083BD', 700: '#006A99',
               800: '#00557A', 900: '#004263', 950: '#002A40'
             },
             emerald: {
               50: '#ecfdf5', 100: '#d1fae5', 200: '#a7f3d0', 300: '#6ee7b7',
-              400: '#34d399', 500: '#10b981', 600: '#059669', 700: '#047857',
+              400: '#34d399', 500: '#00AB84', 600: '#059669', 700: '#047857',
               800: '#065f46', 900: '#064e3b', 950: '#022c22'
             }
           }
@@ -28,35 +28,34 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=15" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Prompt:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body class="min-h-screen flex flex-col items-center pb-14 bg-slate-50 text-slate-800 font-sans">
 
   <!-- แถบแจ้งเตือน Toast -->
   <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300 transform scale-95 opacity-0 max-w-[92vw]">
     <div class="px-4 py-2.5 rounded-full shadow-lg text-sm font-medium flex items-center gap-2 bg-slate-900 text-white">
-      <span id="toastIcon" class="flex items-center justify-center shrink-0"><svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <span id="toastIcon" class="flex items-center justify-center shrink-0"><svg class="w-4 h-4 text-emerald-400" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
       <span id="toastText">แจ้งเตือน</span>
     </div>
   </div>
 
   <!-- ส่วนหัว + แถบสลับหน้า -->
-  <header class="w-full max-w-4xl bg-white border-t-4 border-t-kbs-600 border-b border-slate-200 px-4 pt-3 pb-2.5 sticky top-0 z-30 shadow-sm space-y-2.5">
-    <div class="flex items-center justify-between gap-2">
+  <header class="brand-header">
+    <div class="brand-row">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="flex items-center gap-2 shrink-0">
-          <img id="kbsLogoImg" src="KBS_SUGAR_LOGO_V3-A.jpg" alt="KBS Sugar" class="h-9 w-auto rounded"
-            onerror="if(!this.dataset.t){this.dataset.t=1;this.src='KBS_SUGAR_LOGO_V3-A.JPG';}else if(this.dataset.t==1){this.dataset.t=2;this.src='KBS_SUGAR_LOGO_V3-A.png';}else if(this.dataset.t==2){this.dataset.t=3;this.src='KBS_SUGAR_LOGO_V3-A.jpeg';}else{this.style.display='none';document.getElementById('kbsFallbackSvg').classList.remove('hidden');}" />
-          <svg id="kbsFallbackSvg" class="hidden h-9 w-auto" viewBox="0 0 210 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="KBS Sugar">
-            <path d="M8 8H30V32L48 14C52 10 58 10 62 14C58 26 48 34 34 36C48 40 58 50 62 64H38C35 52 28 44 18 42V64H8V8Z" fill="#0098DB"/>
-            <text x="72" y="42" fill="#0098DB" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="38">KBS</text>
-            <text x="74" y="64" fill="#0098DB" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="18" letter-spacing="5">SUGAR</text>
+          <img id="kbsLogoImg" src="KBS_SUGAR_LOGO_V3-A.jpg" alt="KBS Sugar" class="h-9 w-auto rounded" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='KBS_SUGAR_LOGO_V3-A.JPG';}else if(this.dataset.t==1){this.dataset.t=2;this.src='KBS_SUGAR_LOGO_V3-A.png';}else if(this.dataset.t==2){this.dataset.t=3;this.src='KBS_SUGAR_LOGO_V3-A.jpeg';}else{this.style.display='none';document.getElementById('kbsFallbackSvg').classList.remove('hidden');}">
+          <svg id="kbsFallbackSvg" class="hidden h-9 w-auto" viewbox="0 0 210 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="KBS Sugar">
+            <path d="M8 8H30V32L48 14C52 10 58 10 62 14C58 26 48 34 34 36C48 40 58 50 62 64H38C35 52 28 44 18 42V64H8V8Z" fill="#00A9E0"></path>
+            <text x="72" y="42" fill="#00A9E0" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="38">KBS</text>
+            <text x="74" y="64" fill="#00A9E0" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="18" letter-spacing="5">SUGAR</text>
           </svg>
         </div>
         <div class="truncate">
-          <h1 class="text-sm sm:text-base font-bold text-slate-800 leading-tight truncate">ระบบจัดเก็บข้อมูลมิเตอร์ OCR</h1>
-          <p class="text-[11px] text-kbs-600 font-medium truncate">OCR · คัดกรองค่าผิดปกติ · จับเวลาการทำงาน</p>
+          <h1 class="text-sm sm:text-base font-bold text-slate-800 leading-tight truncate">ระบบบันทึกมิเตอร์</h1>
+          <p class="text-[11px] text-kbs-600 font-medium truncate">Meter Operations</p>
         </div>
       </div>
 
@@ -66,41 +65,36 @@
       </div>
     </div>
 
-    <nav class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
-      <button id="tabScanBtn" type="button" class="py-2 px-3 rounded-lg text-xs font-bold bg-white text-kbs-700 shadow-sm transition">
-        1. สแกน & บันทึก
-      </button>
-      <button id="tabDashBtn" type="button" class="py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
-        2. คุณภาพเชิงสถิติ (SQC) & การประหยัดเวลา (Time Savings)
-      </button>
+    <nav class="brand-nav" aria-label="หน้าหลักของระบบ">
+      <button id="tabScanBtn" type="button" class="py-2 px-3 rounded-lg text-xs font-bold bg-white text-kbs-700 shadow-sm transition">สแกนและบันทึก</button>
+      <button id="tabDashBtn" type="button" class="py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">สถิติและคุณภาพข้อมูล</button>
     </nav>
   </header>
 
-  <main class="w-full max-w-4xl px-4 pt-3.5 space-y-3.5">
+  <main class="workspace">
 
-    <!-- แถบตั้งค่าและตรวจสถานะ Google Sheets -->
-    <section class="bg-white rounded-2xl px-4 py-3 border border-slate-200 shadow-sm space-y-2 max-w-2xl mx-auto">
+    <details class="connection"><summary>การเชื่อมต่อ Google Sheets<span id="webhookStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">กำลังตรวจสอบ...</span>
+        </summary><div class="settings-body">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-bold text-slate-700">ลิงก์เชื่อมต่อ Google Sheets (`/exec`)</span>
-        <span id="webhookStatusBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">กำลังตรวจสอบ...</span>
+        <label class="text-xs font-bold text-slate-700" for="webhookUrlInput">URL ของ Google Apps Script (/exec)</label>
         <span id="researchSyncStatus" class="text-xs text-slate-600" role="status"></span>
       </div>
       <div class="flex flex-col sm:flex-row gap-1.5">
         <!-- เว้น value ว่างบน GitHub Pages แล้วกรอก URL ส่วนตัวผ่านหน้าตั้งค่า -->
-        <input id="webhookUrlInput" type="url" value="" placeholder="วางลิงก์ https://script.google.com/macros/s/.../exec"
-          class="flex-1 min-w-0 text-xs font-mono px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-slate-700 focus:border-kbs-500 focus:bg-white focus:outline-none" />
+        <input id="webhookUrlInput" type="url" value="" placeholder="วางลิงก์ https://script.google.com/macros/s/.../exec" class="flex-1 min-w-0 text-xs font-mono px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-slate-700 focus:border-kbs-500 focus:bg-white focus:outline-none">
         <div class="flex gap-1.5 shrink-0">
           <button id="saveWebhookBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">บันทึกลิงก์</button>
           <button id="testWebhookBtn" type="button" class="px-3 py-1.5 rounded-lg bg-kbs-50 hover:bg-kbs-100 text-kbs-700 border border-kbs-200 text-xs font-semibold transition">ทดสอบ</button>
         </div>
       </div>
-    </section>
+    </div>
 
+    </details><!-- แถบตั้งค่าและตรวจสถานะ Google Sheets -->
     <!-- ===================================== -->
     <!-- หน้า 1: สแกน & บันทึก -->
     <!-- ===================================== -->
-    <div id="scanView" class="space-y-3.5 max-w-2xl mx-auto">
-      <section class="bg-white rounded-2xl px-4 py-3 border border-slate-200 shadow-sm space-y-2.5">
+    <div id="scanView" class="scan-workspace">
+      <div class="page-heading"><div><h2>บันทึกค่ามิเตอร์</h2><p>เลือกจุดตรวจ ถ่ายภาพหน้ามิเตอร์ แล้วตรวจค่า T1 และ T2 ก่อนบันทึก</p></div><i aria-hidden="true"></i></div><div class="scan-grid"><section class="bg-white rounded-2xl px-4 py-3 border border-slate-200 shadow-sm space-y-2.5 panel-point">
         <div class="flex items-center justify-between gap-2">
           <div>
             <p class="text-[11px] text-slate-500">วันที่บันทึก</p>
@@ -122,7 +116,7 @@
               <option value="M03">M03 - มิเตอร์ที่ 3</option>
               <option value="CUSTOM">กำหนดรหัสเอง...</option>
             </select>
-            <input id="customMeterInput" type="text" placeholder="รหัสจุดตรวจ" class="hidden w-32 text-xs font-semibold px-2.5 py-2 rounded-lg bg-white border border-kbs-400 text-slate-800 focus:outline-none uppercase" />
+            <input id="customMeterInput" type="text" placeholder="รหัสจุดตรวจ" class="hidden w-32 text-xs font-semibold px-2.5 py-2 rounded-lg bg-white border border-kbs-400 text-slate-800 focus:outline-none uppercase">
           </div>
         </div>
 
@@ -132,14 +126,14 @@
         </div>
       </section>
 
-      <section class="bg-slate-900 rounded-2xl overflow-hidden shadow-md relative border border-slate-800">
-        <div class="relative w-full aspect-[4/3] bg-slate-950 flex items-center justify-center overflow-hidden">
+      <section class="bg-slate-900 rounded-2xl overflow-hidden shadow-md relative border border-slate-800 panel-camera">
+        <div class="camera-heading"><span>กล้องอ่านมิเตอร์</span><span>OCR</span></div><div class="relative w-full aspect-[4/3] bg-slate-950 flex items-center justify-center overflow-hidden">
           <video id="video" autoplay playsinline muted class="w-full h-full object-cover hidden"></video>
-          <img id="capturedPreviewImg" alt="ภาพที่ถ่ายหรือเลือก" class="w-full h-full object-contain hidden bg-slate-950" />
+          <img id="capturedPreviewImg" alt="ภาพที่ถ่ายหรือเลือก" class="w-full h-full object-contain hidden bg-slate-950">
 
           <div id="cameraPlaceholder" class="text-center p-6 space-y-2">
-            <p class="text-slate-300 text-sm font-medium">เลือก "เปิดกล้องสแกน" "ถ่ายภาพ" หรือ "คลังรูป"</p>
-            <p class="text-slate-400 text-xs">สแกนสด ถ่ายภาพหน้าจอ หรือดึงรูปจากแกลเลอรีเครื่องได้ทันที</p>
+            <div class="scan-symbol" aria-hidden="true"><b></b></div><p class="text-slate-300 text-sm font-medium">รอภาพหน้ามิเตอร์</p>
+            <p class="text-slate-400 text-xs">เปิดกล้องสแกน หรือเลือกภาพจากคลังรูป</p>
           </div>
 
           <div id="roiOverlay" class="hidden absolute inset-0 pointer-events-none flex flex-col items-center justify-center">
@@ -158,7 +152,7 @@
         </div>
 
         <div id="cameraErrorBox" class="hidden bg-amber-950/90 border-t border-amber-700/50 px-4 py-3 text-xs text-amber-200 space-y-1">
-          <p class="font-semibold text-amber-300 flex items-center gap-1.5"><svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>เปิดกล้องไม่ได้</span></p>
+          <p class="font-semibold text-amber-300 flex items-center gap-1.5"><svg class="w-4 h-4 text-amber-400 shrink-0" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span>เปิดกล้องไม่ได้</span></p>
           <p id="cameraErrorDetail">ตรวจสอบสิทธิ์กล้องหรือเปิดผ่าน HTTPS หรือกด "คลังรูป" ด้านล่างครับ</p>
         </div>
 
@@ -172,15 +166,15 @@
           <button id="uploadBtn" type="button" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs sm:text-sm transition border border-slate-700">
             คลังรูป
           </button>
-          <input id="imageUpload" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" class="hidden" />
+          <input id="imageUpload" type="file" accept="image/*,.jpg,.jpeg,.png,.webp" class="hidden">
           <label class="col-span-full cursor-pointer rounded-xl border border-sky-400 px-3 py-2.5 text-center text-sm font-semibold text-white">
             ถ่ายด้วยกล้องมือถือ
-            <input id="nativeCameraInput" type="file" accept="image/*" capture="environment" class="sr-only" />
+            <input id="nativeCameraInput" type="file" accept="image/*" capture="environment" class="sr-only">
           </label>
         </div>
       </section>
 
-      <section class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex items-center justify-between gap-3">
+      <section class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex items-center justify-between gap-3 panel-preview">
         <div class="space-y-0.5 min-w-0">
           <p class="text-xs font-semibold text-slate-700">ภาพที่ส่งให้ AI อ่าน</p>
           <p id="stabilityText" class="text-[11px] text-slate-500 truncate">รอจับเลขสำหรับ "ค่าที่ 1 (T1)" (0/2)</p>
@@ -190,9 +184,9 @@
         </div>
       </section>
 
-      <section class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3.5">
+      <section class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3.5 panel-readings">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-slate-800">ค่าหน่วยไฟสะสม (T1 & T2)</h2>
+          <h2 class="text-sm font-bold text-slate-800">ค่าหน่วยไฟสะสม (T1 &amp; T2)</h2>
           <span class="text-[11px] text-slate-500">ตรวจสอบคุณภาพข้อมูลอัตโนมัติ</span>
         </div>
 
@@ -204,9 +198,9 @@
             <span id="slot1EditTag" class="text-[11px] font-medium text-slate-400">ยังไม่แก้</span>
           </div>
           <div class="relative flex items-center gap-1.5 min-w-0">
-            <input id="valueSlot1" type="text" inputmode="decimal" placeholder="005961559.60" class="min-w-0 flex-1 text-lg sm:text-2xl font-bold tracking-wider py-2 px-3 pr-8 rounded-lg bg-white border border-slate-300 focus:border-kbs-500 focus:outline-none text-slate-900 font-mono" />
+            <input id="valueSlot1" type="text" inputmode="decimal" placeholder="005961559.60" class="min-w-0 flex-1 text-lg sm:text-2xl font-bold tracking-wider py-2 px-3 pr-8 rounded-lg bg-white border border-slate-300 focus:border-kbs-500 focus:outline-none text-slate-900 font-mono">
             <span class="text-xs font-bold text-slate-500 shrink-0">kWh</span>
-            <button id="clearSlot1Btn" type="button" title="ล้างค่าที่ 1" class="absolute right-10 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-rose-500 rounded-md hover:bg-slate-100 transition"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+            <button id="clearSlot1Btn" type="button" title="ล้างค่าที่ 1" class="absolute right-10 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-rose-500 rounded-md hover:bg-slate-100 transition"><svg class="w-3.5 h-3.5" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
           </div>
         </div>
 
@@ -218,9 +212,9 @@
             <span id="slot2EditTag" class="text-[11px] font-medium text-slate-400">ยังไม่แก้</span>
           </div>
           <div class="relative flex items-center gap-1.5 min-w-0">
-            <input id="valueSlot2" type="text" inputmode="decimal" placeholder="000000000.00" class="min-w-0 flex-1 text-lg sm:text-2xl font-bold tracking-wider py-2 px-3 pr-8 rounded-lg bg-white border border-slate-300 focus:border-kbs-500 focus:outline-none text-slate-900 font-mono" />
+            <input id="valueSlot2" type="text" inputmode="decimal" placeholder="000000000.00" class="min-w-0 flex-1 text-lg sm:text-2xl font-bold tracking-wider py-2 px-3 pr-8 rounded-lg bg-white border border-slate-300 focus:border-kbs-500 focus:outline-none text-slate-900 font-mono">
             <span class="text-xs font-bold text-slate-500 shrink-0">kWh</span>
-            <button id="clearSlot2Btn" type="button" title="ล้างค่าที่ 2" class="absolute right-10 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-rose-500 rounded-md hover:bg-slate-100 transition"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+            <button id="clearSlot2Btn" type="button" title="ล้างค่าที่ 2" class="absolute right-10 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-rose-500 rounded-md hover:bg-slate-100 transition"><svg class="w-3.5 h-3.5" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
           </div>
         </div>
 
@@ -228,10 +222,8 @@
           <p class="text-xs font-semibold text-amber-800">ค่าที่ผู้ตรวจยืนยันจากภาพเดียวกับที่ OCR อ่าน</p>
           <p class="text-xs text-amber-800">สำหรับประเมินความแม่นยำ ให้กรอกค่าจากภาพแม้ OCR อ่านไม่ออก แล้วใส่ค่าที่ถูกต้องในช่องค่ามิเตอร์ก่อนบันทึก</p>
           <div class="grid grid-cols-2 gap-2">
-            <input id="gtSlot1" type="text" inputmode="decimal" placeholder="T1 ที่เห็นในภาพ"
-              class="text-sm px-3 py-2 rounded-lg bg-white border border-amber-300 font-mono focus:outline-none focus:border-amber-500" />
-            <input id="gtSlot2" type="text" inputmode="decimal" placeholder="T2 ที่เห็นในภาพ"
-              class="text-sm px-3 py-2 rounded-lg bg-white border border-amber-300 font-mono focus:outline-none focus:border-amber-500" />
+            <input id="gtSlot1" type="text" inputmode="decimal" placeholder="T1 ที่เห็นในภาพ" class="text-sm px-3 py-2 rounded-lg bg-white border border-amber-300 font-mono focus:outline-none focus:border-amber-500">
+            <input id="gtSlot2" type="text" inputmode="decimal" placeholder="T2 ที่เห็นในภาพ" class="text-sm px-3 py-2 rounded-lg bg-white border border-amber-300 font-mono focus:outline-none focus:border-amber-500">
           </div>
         </div>
 
@@ -245,7 +237,7 @@
           <p class="text-slate-600">เลือกวันเริ่มทดลอง ระบบใช้รายการจากชีตที่ตั้งไว้และรายการในเครื่องก่อนวันนั้น โดยคำนวณผลต่างจากการอ่าน T1 ครั้งก่อนของจุดเดียวกัน แล้วตรึงเกณฑ์แยกตามจุดตรวจและกะของรายการใหม่ ใช้ผลต่างย้อนหลังอย่างน้อย 8 ค่า และแจ้งเตือนเมื่อค่าสัมบูรณ์ของคะแนนเบี่ยงเบนมากกว่า 3.5</p>
           <div class="flex flex-wrap items-end gap-2">
             <label class="grid gap-1 font-medium">วันเริ่มทดลอง
-              <input id="anomalyCutoff" type="date" class="rounded-lg border border-slate-300 p-2" />
+              <input id="anomalyCutoff" type="date" class="rounded-lg border border-slate-300 p-2">
             </label>
             <button id="saveAnomalyBaselineBtn" type="button" class="rounded-lg bg-slate-800 px-3 py-2 font-semibold text-white disabled:opacity-50">ตรึงเกณฑ์ย้อนหลัง</button>
           </div>
@@ -262,11 +254,11 @@
         </div>
       </section>
 
-      <section class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+      </div><section class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
           <div>
             <h2 class="text-sm font-bold text-slate-800">รายการที่บันทึกแล้ว (<span id="itemCount">0</span>)</h2>
-            <p class="text-[11px] text-slate-500">รูปหลักฐาน • วันที่ • เวลา • จุดตรวจ • ค่าที่ 1 & 2 • คุณภาพข้อมูล</p>
+            <p class="text-[11px] text-slate-500">รูปหลักฐาน • วันที่ • เวลา • จุดตรวจ • ค่าที่ 1 &amp; 2 • คุณภาพข้อมูล</p>
             <p id="anomalyReviewSummary" class="mt-1 text-[11px] text-slate-600"></p>
             <p class="text-[11px] text-slate-500">บันทึกผลตรวจทั้งรายการที่เตือนและตัวอย่างรายการที่ไม่เตือน ผลตรวจอยู่ในเครื่องนี้และดาวน์โหลดเป็น CSV ได้</p>
           </div>
@@ -318,21 +310,21 @@
     <!-- ===================================== -->
     <div id="dashView" class="hidden space-y-3.5">
 
-      <!-- แถบตัวกรองและควบคุมข้อมูล Dashboard -->
+      <div class="page-heading"><div><h2>สถิติและคุณภาพข้อมูล</h2><p>ตรวจสอบค่ามิเตอร์ที่ผิดปกติ และเปรียบเทียบเวลาที่ใช้บันทึก</p></div><i aria-hidden="true"></i></div><!-- แถบตัวกรองและควบคุมข้อมูล Dashboard -->
       <section class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
           <div class="min-w-0">
             <h2 class="text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2">
               <span class="inline-block w-2.5 h-2.5 rounded-full bg-kbs-500"></span>
-              วิเคราะห์คุณภาพเชิงสถิติ (SQC) & ติดตามการประหยัดเวลา (Time Savings)
+              วิเคราะห์คุณภาพเชิงสถิติ (SQC) &amp; ติดตามการประหยัดเวลา (Time Savings)
             </h2>
             <p id="dashSourceLabel" class="text-[11px] text-slate-500 truncate mt-0.5">
-              ฐานข้อมูลย้อนหลัง • ขอบเขตควบคุม Shewhart & 95% CI • ประสิทธิภาพลดเวลาทำงาน
+              ฐานข้อมูลย้อนหลัง • ขอบเขตควบคุม Shewhart &amp; 95% CI • ประสิทธิภาพลดเวลาทำงาน
             </p>
           </div>
           <div class="flex items-center gap-2">
             <button id="refreshDashBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-kbs-600 hover:bg-kbs-500 text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm">
-              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+              <svg class="w-3.5 h-3.5 shrink-0" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg>
               <span>รีเฟรชข้อมูล</span>
             </button>
           </div>
@@ -369,7 +361,7 @@
           <div>
             <label for="dashDateFilter" class="block text-[11px] font-bold text-slate-600 mb-1">เจาะจงวันที่บันทึก:</label>
             <div class="flex gap-1.5">
-              <input id="dashDateFilter" type="date" title="กรองตามวันที่" class="w-full min-w-0 text-xs font-semibold px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-slate-800 focus:outline-none focus:border-kbs-500" />
+              <input id="dashDateFilter" type="date" title="กรองตามวันที่" class="w-full min-w-0 text-xs font-semibold px-2 py-1.5 rounded-lg bg-slate-50 border border-slate-300 text-slate-800 focus:outline-none focus:border-kbs-500">
               <button id="clearDashDateBtn" type="button" title="ดูทุกวัน" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition shrink-0">
                 ทั้งหมด
               </button>
@@ -385,7 +377,7 @@
           <div class="space-y-1">
             <div class="flex items-center justify-between gap-1">
               <span class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-kbs-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <svg class="w-4 h-4 text-kbs-600 shrink-0" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                 <span>ผลต่างเวลารวม</span>
               </span>
               <span id="kpiTimeSavingsBadge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-kbs-100 text-emerald-800">
@@ -409,7 +401,7 @@
           <div class="space-y-1">
             <div class="flex items-center justify-between gap-1">
               <span class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-sky-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                <svg class="w-4 h-4 text-sky-600 shrink-0" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
                 <span>เวลาที่ลดลง</span>
               </span>
               <span id="kpiSpeedupRatio" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-100 text-sky-800">
@@ -433,11 +425,11 @@
           <div class="space-y-1">
             <div class="flex items-center justify-between gap-1">
               <span class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <svg class="w-4 h-4 text-indigo-600 shrink-0" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
                 <span>การควบคุมเชิงสถิติ</span>
               </span>
               <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800">
-                95% CI & Shewhart
+                95% CI &amp; Shewhart
               </span>
             </div>
             <p id="kpiSqcComplianceRate" class="text-xl sm:text-2xl font-bold text-indigo-700 font-mono tracking-tight">
@@ -463,7 +455,7 @@
           <div class="space-y-1">
             <div class="flex items-center justify-between gap-1">
               <span class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-kbs-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                <svg class="w-4 h-4 text-kbs-600 shrink-0" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
                 <span>คุณภาพข้อมูล AI</span>
               </span>
               <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-kbs-100 text-emerald-800">
@@ -489,8 +481,8 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-kbs-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-              <span>พารามิเตอร์ฐานข้อมูลเชิงสถิติ (Historical Baseline & Statistical Parameters)</span>
+              <svg class="w-4 h-4 text-kbs-600 shrink-0" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+              <span>พารามิเตอร์ฐานข้อมูลเชิงสถิติ (Historical Baseline &amp; Statistical Parameters)</span>
             </h3>
             <p class="text-[11px] text-slate-500">
               คำนวณจากประวัติการใช้งานจริงตามกรอบเวลา (Mean μ, Standard Deviation σ, Standard Error SE และ 95% Confidence Interval)
@@ -523,7 +515,7 @@
           <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
             <p class="text-[10px] text-amber-800 font-semibold">ขอบเขต Shewhart (Warning / Action)</p>
             <p id="baselineBoundsVal" class="text-xs sm:text-sm font-bold text-amber-900 font-mono mt-0.5">W: ±2σ • A: ±3σ</p>
-            <p class="text-[10px] text-amber-700 mt-0.5">เกณฑ์เฝ้าระวัง & วิกฤตโรงงาน</p>
+            <p class="text-[10px] text-amber-700 mt-0.5">เกณฑ์เฝ้าระวัง &amp; วิกฤตโรงงาน</p>
           </div>
         </div>
       </section>
@@ -551,7 +543,7 @@
             <p id="sqcWarningCount" class="text-base font-bold text-amber-900 font-mono">0</p>
           </div>
           <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200">
-            <p class="text-[10px] text-rose-700 font-semibold">วิกฤต & ผิดปกติ (Action / Outlier)</p>
+            <p class="text-[10px] text-rose-700 font-semibold">วิกฤต &amp; ผิดปกติ (Action / Outlier)</p>
             <p id="sqcAlertCount" class="text-base font-bold text-rose-800 font-mono">0</p>
           </div>
           <div class="p-2.5 rounded-xl bg-slate-100 border border-slate-200">
@@ -589,7 +581,7 @@
           <div class="flex flex-wrap items-center justify-between gap-1">
             <div>
               <h3 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-kbs-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <svg class="w-4 h-4 text-kbs-600 shrink-0" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                 <span>เปรียบเทียบเวลาจดมือและเวลาใช้แอป</span>
               </h3>
               <p class="text-[11px] text-slate-500">
@@ -608,8 +600,8 @@
           <div class="flex flex-wrap items-center justify-between gap-1">
             <div>
               <h3 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-kbs-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-                <span>แผนภูมิควบคุม Shewhart & แถบช่วงความเชื่อมั่น 95% Confidence Interval (Δ T1)</span>
+                <svg class="w-4 h-4 text-kbs-600 shrink-0" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+                <span>แผนภูมิควบคุม Shewhart &amp; แถบช่วงความเชื่อมั่น 95% Confidence Interval (Δ T1)</span>
               </h3>
               <p class="text-[11px] text-slate-500">
                 เทียบค่าจริงแต่ละรอบกับ Historical Mean (μ), แถบช่วง 95% CI, เส้นเฝ้าระวัง Warning (±2σ), และเส้นปฏิบัติการ Action (±3σ)
@@ -625,7 +617,7 @@
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2">
           <div class="flex items-center justify-between gap-1">
             <h3 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-sky-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+              <svg class="w-4 h-4 text-sky-600 shrink-0" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
               <span>เปรียบเทียบการใช้ไฟฟ้าแยกตามกะทำงาน (Operating Shift Benchmark)</span>
             </h3>
           </div>
@@ -641,8 +633,8 @@
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2">
           <div class="flex items-center justify-between gap-1">
             <h3 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-kbs-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-              <span>การกระจายตัวของปริมาณการใช้ไฟฟ้า & ช่วง 95% CI (Histogram)</span>
+              <svg class="w-4 h-4 text-kbs-600 shrink-0" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              <span>การกระจายตัวของปริมาณการใช้ไฟฟ้า &amp; ช่วง 95% CI (Histogram)</span>
             </h3>
           </div>
           <p class="text-[11px] text-slate-500">
@@ -657,12 +649,12 @@
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2 md:col-span-2">
           <div class="flex items-center justify-between gap-1">
             <h3 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <svg class="w-4 h-4 text-indigo-600 shrink-0" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
               <span>สรุปสัดส่วนสถานะการควบคุมคุณภาพเชิงสถิติ (Statistical Quality Control Summary)</span>
             </h3>
           </div>
           <p class="text-[11px] text-slate-500">
-            สัดส่วนรายการปกติในเกณฑ์ CI, เฝ้าระวัง (Warning 2σ-3σ), วิกฤต (Action >3σ), ค่าลดลง, และการแก้ไขด้วยมือ
+            สัดส่วนรายการปกติในเกณฑ์ CI, เฝ้าระวัง (Warning 2σ-3σ), วิกฤต (Action &gt;3σ), ค่าลดลง, และการแก้ไขด้วยมือ
           </p>
           <div class="h-56">
             <canvas id="sqcSummaryCanvas"></canvas>
@@ -676,8 +668,8 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-kbs-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/></svg>
-              <span>4. ตารางตรวจสอบย้อนหลัง & รูปหลักฐาน (Audit Trail with Historical Baseline & QC Flag)</span>
+              <svg class="w-4 h-4 text-kbs-600 shrink-0" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect></svg>
+              <span>4. ตารางตรวจสอบย้อนหลัง &amp; รูปหลักฐาน (Audit Trail with Historical Baseline &amp; QC Flag)</span>
             </h3>
             <p class="text-[11px] text-slate-500">
               บันทึกรอบการตรวจ พร้อมการเปรียบเทียบค่าฐานย้อนหลังและกะทำงาน
@@ -732,6 +724,6 @@
     </form>
   </dialog>
   <script src="app.js?v=26"></script>
-  <script src="research-timing.js?v=2"></script>
+  <script src="research-timing.js?v=3"></script>
 </body>
 </html>
